@@ -1,3 +1,4 @@
+
 name: ViaBTC Observer Monitor
 
 on:
@@ -37,6 +38,16 @@ jobs:
         env:
           VIABTC_OBSERVER_URL: ${{ secrets.VIABTC_OBSERVER_URL }}
         run: python collector.py
+
+      # 关键修复：把首页复制到 site 目录
+      - name: Prepare Pages files
+        run: |
+          mkdir -p site
+          cp index.html site/index.html
+          test -f site/index.html
+          test -f site/data.json
+          echo "Pages files:"
+          ls -lah site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViaBTC · Mining Monitor</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#111e30;--line:#24364d;--muted:#91a4bd;--text:#eaf2ff;--cyan:#51c7f5;--green:#32d399;--amber:#f6c76b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#142b46 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,"Microsoft YaHei",Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(20px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:#091423cc;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
+.brand{font-weight:800;letter-spacing:.08em;font-size:17px}.brand span{color:var(--cyan)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.actions{display:flex;align-items:center;gap:12px}.pill{color:var(--green);font-size:12px}.btn{border:1px solid #31506e;background:#172b42;color:var(--text);padding:9px 14px;border-radius:9px;cursor:pointer}.btn:hover{border-color:var(--cyan)}
+main{max-width:1200px;margin:26px auto;padding:0 18px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:end;margin-bottom:18px}.topline h1{font-size:23px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card,.section{background:linear-gradient(145deg,#14243a,#0e1a2b);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 10px 30px #0002}.label{color:var(--muted);font-size:12px}.value{font-size:26px;font-weight:750;margin:8px 0 2px;overflow-wrap:anywhere}.unit{color:var(--muted);font-size:12px}.section{margin-top:16px}.section h2{font-size:15px;margin:0 0 12px}.status{font-size:12px;color:var(--amber);margin:10px 0}.endpoint{border-top:1px solid var(--line);padding:12px 0}.endpoint:first-of-type{border-top:0}.endpoint code{color:var(--cyan);overflow-wrap:anywhere}.endpoint pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;background:#081321;padding:12px;border-radius:8px;color:#cbd8e8;font-size:12px}
+footer{max-width:1200px;margin:20px auto 40px;padding:0 18px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:15px 18px}.topline{align-items:start;flex-direction:column}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.value{font-size:20px}.brand{font-size:14px}.btn{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><span>VIABTC</span> · MINING MONITOR</div><div class="sub">Observer 数据监控面板</div></div><div class="actions"><span class="pill" id="live">● 等待数据</span><button class="btn" id="refresh">立即刷新</button></div></header>
+<main>
+ <div class="topline"><div><h1>矿池账户概览</h1><div class="muted">仅展示观察者页面实际返回的数据，不生成模拟数值</div></div><div class="muted" id="updated">最后更新：--</div></div>
+ <div class="grid" id="metrics">
+  <div class="card"><div class="label">当前算力</div><div class="value">--</div><div class="unit">等待采集</div></div>
+  <div class="card"><div class="label">在线矿工</div><div class="value">--</div><div class="unit">等待采集</div></div>
+  <div class="card"><div class="label">拒绝率</div><div class="value">--</div><div class="unit">等待采集</div></div>
+  <div class="card"><div class="label">账户收益 / 余额</div><div class="value">--</div><div class="unit">等待采集</div></div>
+ </div>
+ <div class="section"><h2>采集状态</h2><div class="status" id="message">正在等待 GitHub Actions 首次采集。</div><div class="muted" id="meta"></div></div>
+ <div class="section"><h2>接口返回数据</h2><div class="muted">这里列出浏览器加载观察者页面时捕获到的 JSON / XHR / Fetch 响应，便于确认真实字段。</div><div id="responses"></div></div>
+ <div class="section"><h2>页面可见文本</h2><pre id="visible">尚无数据</pre></div>
+</main>
+<footer>页面每 30 秒检查一次 data.json。数据采集由 GitHub Actions 定时执行，显示更新时间以实际采集结果为准。</footer>
+<script>
+const $=id=>document.getElementById(id);
+function flatten(x,out=[]){if(Array.isArray(x)){x.forEach(v=>flatten(v,out));}else if(x&&typeof x==="object"){for(const [k,v] of Object.entries(x)){if(v&&typeof v==="object")flatten(v,out);else out.push([k,String(v)]);}}return out;}
+function pick(items,regex){return items.find(([k,v])=>regex.test(k))?.[1];}
+function render(d){
+ const pairs=[]; (d.responses||[]).forEach(r=>flatten(r.data,pairs));
+ const candidates=[
+  ["当前算力",/(hash.?rate|hashrate|hash_rate|算力)/i],
+  ["在线矿工",/(online.?worker|worker.?online|online.?miner|在线矿工)/i],
+  ["拒绝率",/(reject.?rate|reject_rate|拒绝率)/i],
+  ["收益 / 余额",/(income|earning|revenue|balance|收益|余额)/i]
+ ];
+ const cards=candidates.map(([label,re])=>{const val=pick(pairs,re);return `<div class="card"><div class="label">${label}</div><div class="value">${val===undefined?"--":esc(val)}</div><div class="unit">${val===undefined?"接口未提供可识别字段":"来自实际接口响应"}</div></div>`;});
+ $("metrics").innerHTML=cards.join("");
+ $("updated").textContent="最后更新："+(d.updated_at||"--");
+ $("live").textContent=d.responses?.length?"● 已采集":"● 未发现接口数据";
+ $("live").style.color=d.responses?.length?"#32d399":"#f6c76b";
+ $("message").textContent=d.navigation_error?"页面导航提示："+d.navigation_error:(d.responses?.length?`捕获到 ${d.responses.length} 个接口响应。`:"暂未捕获到 JSON/XHR 数据，请查看下方诊断信息。");
+ $("meta").textContent=`页面标题：${d.page_title||"--"}；页面地址：${d.page_url||"--"}；页面错误：${(d.page_errors||[]).length} 条`;
+ $("visible").textContent=d.visible_text||"无可见文本";
+ $("responses").innerHTML=(d.responses||[]).map((r,i)=>`<details class="endpoint"><summary>#${i+1} <code>${esc(r.url||"")}</code> · HTTP ${r.status}</summary><pre>${esc(JSON.stringify(r.data,null,2))}</pre></details>`).join("")||"<div class='status'>没有捕获到接口响应。</div>";
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function load(){try{const r=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);render(await r.json());}catch(e){$("message").textContent="数据文件尚未生成或读取失败："+e.message;$("live").textContent="● 等待首次采集";}}
+$("refresh").addEventListener("click",load);load();setInterval(load,30000);
+</script>
+</body></html>

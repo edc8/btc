@@ -13,9 +13,9 @@
     --text: #e2e8f0;
     --muted: #94a3b8;
     --accent: #3b82f6;
+    --teal: #14b8a6;
     --green: #22c55e;
     --orange: #f59e0b;
-    --red: #ef4444;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -26,7 +26,7 @@
     line-height: 1.5;
     min-height: 100vh;
   }
-  .container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 24px 16px; }
   header {
     display: flex; flex-wrap: wrap; align-items: center;
     justify-content: space-between; gap: 12px; margin-bottom: 28px;
@@ -39,7 +39,7 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px; margin-bottom: 24px;
   }
   .card {
@@ -53,7 +53,7 @@
     text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;
   }
   .card .value {
-    font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums;
   }
   .card .sub { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
   .card .sub span { color: var(--text); }
@@ -63,11 +63,12 @@
     display: flex; align-items: center; gap: 8px;
   }
   table {
-    width: 100%; border-collapse: collapse; font-size: 0.875rem;
+    width: 100%; border-collapse: collapse; font-size: 0.82rem;
   }
   th, td {
     padding: 10px 12px; text-align: left;
     border-bottom: 1px solid var(--border);
+    white-space: nowrap;
   }
   th {
     background: #0f172a; color: var(--muted); font-weight: 500;
@@ -75,13 +76,14 @@
   }
   tr:hover td { background: rgba(59, 130, 246, 0.06); }
   .num { font-variant-numeric: tabular-nums; text-align: right; }
+  .teal { color: var(--teal); }
   .empty { text-align: center; color: var(--muted); padding: 24px; }
   .table-wrap {
     overflow-x: auto; border: 1px solid var(--border);
     border-radius: 12px; background: var(--card);
   }
   .stats-row {
-    display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;
   }
   .stat-pill {
     background: var(--card); border: 1px solid var(--border);
@@ -93,9 +95,10 @@
     padding: 24px 0; border-top: 1px solid var(--border); margin-top: 16px;
   }
   footer a { color: var(--accent); text-decoration: none; }
+  .note { font-size: 0.75rem; color: var(--muted); margin-top: 8px; }
   @media (max-width: 640px) {
-    .card .value { font-size: 1.4rem; }
-    th, td { padding: 8px; font-size: 0.8rem; }
+    .card .value { font-size: 1.3rem; }
+    th, td { padding: 8px; font-size: 0.75rem; }
   }
 </style>
 </head>
@@ -104,7 +107,7 @@
   <header>
     <div>
       <h1>⚡ ViaBTC 观察者 · wang202608</h1>
-      <div class="meta">币种: BTC · 更新时间: 2026-12-08 13:26:30 CST</div>
+      <div class="meta">币种: BTC · 更新时间: 2026-12-08 13:39:21 CST</div>
     </div>
     <div class="meta">每 5 分钟自动刷新</div>
   </header>
@@ -112,23 +115,23 @@
   <!-- 核心指标 -->
   <div class="grid">
     <div class="card">
-      <h3>近 24 小时收益</h3>
-      <div class="value">0 <small style="font-size:0.9rem">BTC</small></div>
+      <h3>昨日 / 近24h 收益</h3>
+      <div class="value">0 <small style="font-size:0.85rem">BTC</small></div>
       <div class="sub">总收益 <span>0.26413114 BTC</span></div>
     </div>
     <div class="card">
       <h3>账户余额</h3>
-      <div class="value">0.0000853 <small style="font-size:0.9rem">BTC</small></div>
-      <div class="sub">目标 24h <span>0.00000043 BTC</span></div>
+      <div class="value">0.0000853 <small style="font-size:0.85rem">BTC</small></div>
+      <div class="sub">累计已支付 <span>0.26404584 BTC</span></div>
     </div>
     <div class="card">
       <h3>10 分钟平均算力</h3>
-      <div class="value">0.000 <small style="font-size:0.9rem">TH/s</small></div>
+      <div class="value">0.000 <small style="font-size:0.85rem">TH/s</small></div>
       <div class="sub">1h: <span>0.000</span> · 1d: <span>0.000</span></div>
     </div>
     <div class="card">
       <h3>矿工状态</h3>
-      <div class="value">226 <small style="font-size:0.9rem">台</small></div>
+      <div class="value">226 <small style="font-size:0.85rem">台</small></div>
       <div class="sub">
         <span style="color:var(--green)">活跃 0</span> ·
         <span style="color:var(--orange)">离线 0</span> ·
@@ -136,6 +139,1699 @@
       </div>
     </div>
   </div>
+
+  <!-- 收益概览（对齐官网表格） -->
+  <section>
+    <h2>📊 收益概览 <span class="badge" style="background:var(--accent)">139 天</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th class="num">算力</th>
+            <th class="num">总收益</th>
+            <th class="num">单位收益(TH/s)</th>
+            <th class="num">币价(CNY)</th>
+            <th class="num">总收益(CNY)</th>
+            <th class="num">PPS收益</th>
+            <th class="num">PPLNS收益</th>
+            <th class="num">SOLO收益</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td>2026-12-05</td>
+          <td class="num">16.3G</td>
+          <td class="num">0.00000002</td>
+          <td class="num">0.00000122</td>
+          <td class="num">312896.01</td>
+          <td class="num">0.01</td>
+          <td class="num teal">0</td>
+          <td class="num teal">0.00000002</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-12-04</td>
+          <td class="num">65.7T</td>
+          <td class="num">0.00002865</td>
+          <td class="num">0.00000043</td>
+          <td class="num">366621.21</td>
+          <td class="num">10.44</td>
+          <td class="num teal">0.0000281</td>
+          <td class="num teal">0.00000055</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-12-03</td>
+          <td class="num">61.6T</td>
+          <td class="num">0.00002649</td>
+          <td class="num">0.00000043</td>
+          <td class="num">398459.24</td>
+          <td class="num">10.51</td>
+          <td class="num teal">0.00002634</td>
+          <td class="num teal">0.00000015</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-12-02</td>
+          <td class="num">2.32T</td>
+          <td class="num">0.000001</td>
+          <td class="num">0.00000043</td>
+          <td class="num">423984.95</td>
+          <td class="num">0.35</td>
+          <td class="num teal">0.00000099</td>
+          <td class="num teal">0.00000001</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-12-01</td>
+          <td class="num">8.91T</td>
+          <td class="num">0.0000039</td>
+          <td class="num">0.00000043</td>
+          <td class="num">431430.29</td>
+          <td class="num">1.63</td>
+          <td class="num teal">0.0000038</td>
+          <td class="num teal">0.0000001</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-30</td>
+          <td class="num">48.6T</td>
+          <td class="num">0.00002085</td>
+          <td class="num">0.00000042</td>
+          <td class="num">426424.15</td>
+          <td class="num">8.88</td>
+          <td class="num teal">0.00002081</td>
+          <td class="num teal">0.00000004</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-29</td>
+          <td class="num">32.0T</td>
+          <td class="num">0.00001428</td>
+          <td class="num">0.00000044</td>
+          <td class="num">418423.87</td>
+          <td class="num">5.96</td>
+          <td class="num teal">0.00001366</td>
+          <td class="num teal">0.00000062</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-28</td>
+          <td class="num">3.24P</td>
+          <td class="num">0.00139787</td>
+          <td class="num">0.00000043</td>
+          <td class="num">423226.67</td>
+          <td class="num">591.57</td>
+          <td class="num teal">0.00139188</td>
+          <td class="num teal">0.00000599</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-27</td>
+          <td class="num">2.17P</td>
+          <td class="num">0.00095766</td>
+          <td class="num">0.00000044</td>
+          <td class="num">436599.09</td>
+          <td class="num">418.05</td>
+          <td class="num teal">0.0009538</td>
+          <td class="num teal">0.00000386</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-26</td>
+          <td class="num">2.88P</td>
+          <td class="num">0.00133682</td>
+          <td class="num">0.00000046</td>
+          <td class="num">430380.77</td>
+          <td class="num">575.31</td>
+          <td class="num teal">0.00133252</td>
+          <td class="num teal">0.0000043</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-25</td>
+          <td class="num">3.13P</td>
+          <td class="num">0.00145595</td>
+          <td class="num">0.00000046</td>
+          <td class="num">419395.72</td>
+          <td class="num">610.60</td>
+          <td class="num teal">0.00144831</td>
+          <td class="num teal">0.00000764</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-24</td>
+          <td class="num">1.63P</td>
+          <td class="num">0.00075486</td>
+          <td class="num">0.00000046</td>
+          <td class="num">425511.02</td>
+          <td class="num">321.13</td>
+          <td class="num teal">0.00075192</td>
+          <td class="num teal">0.00000294</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-23</td>
+          <td class="num">2.65P</td>
+          <td class="num">0.00123235</td>
+          <td class="num">0.00000046</td>
+          <td class="num">433265.71</td>
+          <td class="num">533.92</td>
+          <td class="num teal">0.0012274</td>
+          <td class="num teal">0.00000495</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-22</td>
+          <td class="num">1.95P</td>
+          <td class="num">0.00090689</td>
+          <td class="num">0.00000046</td>
+          <td class="num">427330.54</td>
+          <td class="num">387.52</td>
+          <td class="num teal">0.00090279</td>
+          <td class="num teal">0.0000041</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-21</td>
+          <td class="num">3.46P</td>
+          <td class="num">0.00160353</td>
+          <td class="num">0.00000046</td>
+          <td class="num">413653.81</td>
+          <td class="num">663.28</td>
+          <td class="num teal">0.00159826</td>
+          <td class="num teal">0.00000527</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-20</td>
+          <td class="num">2.90P</td>
+          <td class="num">0.00135075</td>
+          <td class="num">0.00000046</td>
+          <td class="num">441339.69</td>
+          <td class="num">596.12</td>
+          <td class="num teal">0.00134344</td>
+          <td class="num teal">0.00000731</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-19</td>
+          <td class="num">1.48P</td>
+          <td class="num">0.00070168</td>
+          <td class="num">0.00000047</td>
+          <td class="num">448685.35</td>
+          <td class="num">314.81</td>
+          <td class="num teal">0.00068673</td>
+          <td class="num teal">0.00001495</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-18</td>
+          <td class="num">1.45P</td>
+          <td class="num">0.00067686</td>
+          <td class="num">0.00000046</td>
+          <td class="num">456880.24</td>
+          <td class="num">309.20</td>
+          <td class="num teal">0.00067174</td>
+          <td class="num teal">0.00000512</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-17</td>
+          <td class="num">3.53P</td>
+          <td class="num">0.00164187</td>
+          <td class="num">0.00000046</td>
+          <td class="num">456601.50</td>
+          <td class="num">749.62</td>
+          <td class="num teal">0.00163386</td>
+          <td class="num teal">0.00000801</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-16</td>
+          <td class="num">3.59P</td>
+          <td class="num">0.00166729</td>
+          <td class="num">0.00000046</td>
+          <td class="num">460658.08</td>
+          <td class="num">768.01</td>
+          <td class="num teal">0.00166216</td>
+          <td class="num teal">0.00000513</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-15</td>
+          <td class="num">3.55P</td>
+          <td class="num">0.00164312</td>
+          <td class="num">0.00000046</td>
+          <td class="num">463273.15</td>
+          <td class="num">761.19</td>
+          <td class="num teal">0.00164014</td>
+          <td class="num teal">0.00000298</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-14</td>
+          <td class="num">2.45P</td>
+          <td class="num">0.00110617</td>
+          <td class="num">0.00000045</td>
+          <td class="num">479157.70</td>
+          <td class="num">530.01</td>
+          <td class="num teal">0.00109726</td>
+          <td class="num teal">0.00000891</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-13</td>
+          <td class="num">3.02P</td>
+          <td class="num">0.00127705</td>
+          <td class="num">0.00000042</td>
+          <td class="num">495533.49</td>
+          <td class="num">632.75</td>
+          <td class="num teal">0.00126723</td>
+          <td class="num teal">0.00000982</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-12</td>
+          <td class="num">3.99P</td>
+          <td class="num">0.00169163</td>
+          <td class="num">0.00000042</td>
+          <td class="num">522808.50</td>
+          <td class="num">884.38</td>
+          <td class="num teal">0.00167851</td>
+          <td class="num teal">0.00001312</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-11</td>
+          <td class="num">3.67P</td>
+          <td class="num">0.00154947</td>
+          <td class="num">0.00000042</td>
+          <td class="num">524315.69</td>
+          <td class="num">812.38</td>
+          <td class="num teal">0.00154274</td>
+          <td class="num teal">0.00000673</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-10</td>
+          <td class="num">2.15P</td>
+          <td class="num">0.00090635</td>
+          <td class="num">0.00000042</td>
+          <td class="num">529292.29</td>
+          <td class="num">479.68</td>
+          <td class="num teal">0.00090431</td>
+          <td class="num teal">0.00000204</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-08</td>
+          <td class="num">537T</td>
+          <td class="num">0.00022859</td>
+          <td class="num">0.00000042</td>
+          <td class="num">538469.11</td>
+          <td class="num">123.04</td>
+          <td class="num teal">0.00022567</td>
+          <td class="num teal">0.00000292</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-07</td>
+          <td class="num">3.15P</td>
+          <td class="num">0.00132903</td>
+          <td class="num">0.00000042</td>
+          <td class="num">539734.19</td>
+          <td class="num">717.31</td>
+          <td class="num teal">0.00132209</td>
+          <td class="num teal">0.00000694</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-06</td>
+          <td class="num">4.10P</td>
+          <td class="num">0.00172934</td>
+          <td class="num">0.00000042</td>
+          <td class="num">540550.05</td>
+          <td class="num">934.79</td>
+          <td class="num teal">0.00172213</td>
+          <td class="num teal">0.00000721</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-05</td>
+          <td class="num">3.69P</td>
+          <td class="num">0.00156055</td>
+          <td class="num">0.00000042</td>
+          <td class="num">570988.60</td>
+          <td class="num">891.05</td>
+          <td class="num teal">0.00155127</td>
+          <td class="num teal">0.00000928</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-04</td>
+          <td class="num">3.59P</td>
+          <td class="num">0.00151594</td>
+          <td class="num">0.00000042</td>
+          <td class="num">549467.94</td>
+          <td class="num">832.90</td>
+          <td class="num teal">0.00150874</td>
+          <td class="num teal">0.0000072</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-03</td>
+          <td class="num">4.25P</td>
+          <td class="num">0.00179546</td>
+          <td class="num">0.00000042</td>
+          <td class="num">546125.47</td>
+          <td class="num">980.51</td>
+          <td class="num teal">0.00178454</td>
+          <td class="num teal">0.00001092</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-02</td>
+          <td class="num">230T</td>
+          <td class="num">0.00009877</td>
+          <td class="num">0.00000042</td>
+          <td class="num">555333.60</td>
+          <td class="num">54.81</td>
+          <td class="num teal">0.00009669</td>
+          <td class="num teal">0.00000208</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-11-01</td>
+          <td class="num">4.73P</td>
+          <td class="num">0.00200242</td>
+          <td class="num">0.00000042</td>
+          <td class="num">553018.64</td>
+          <td class="num">1107.32</td>
+          <td class="num teal">0.00198985</td>
+          <td class="num teal">0.00001257</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-31</td>
+          <td class="num">3.04P</td>
+          <td class="num">0.00129137</td>
+          <td class="num">0.00000042</td>
+          <td class="num">549810.37</td>
+          <td class="num">710.00</td>
+          <td class="num teal">0.00127675</td>
+          <td class="num teal">0.00001462</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-30</td>
+          <td class="num">3.75P</td>
+          <td class="num">0.00159341</td>
+          <td class="num">0.00000042</td>
+          <td class="num">551199.41</td>
+          <td class="num">878.27</td>
+          <td class="num teal">0.00158286</td>
+          <td class="num teal">0.00001055</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-29</td>
+          <td class="num">3.99P</td>
+          <td class="num">0.00177883</td>
+          <td class="num">0.00000044</td>
+          <td class="num">568883.95</td>
+          <td class="num">1011.89</td>
+          <td class="num teal">0.00176822</td>
+          <td class="num teal">0.00001061</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-28</td>
+          <td class="num">478T</td>
+          <td class="num">0.00021241</td>
+          <td class="num">0.00000044</td>
+          <td class="num">576699.63</td>
+          <td class="num">122.47</td>
+          <td class="num teal">0.00021181</td>
+          <td class="num teal">0.0000006</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-27</td>
+          <td class="num">991T</td>
+          <td class="num">0.00044017</td>
+          <td class="num">0.00000044</td>
+          <td class="num">567240.37</td>
+          <td class="num">249.64</td>
+          <td class="num teal">0.00043963</td>
+          <td class="num teal">0.00000054</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-25</td>
+          <td class="num">432T</td>
+          <td class="num">0.00019421</td>
+          <td class="num">0.00000044</td>
+          <td class="num">572263.76</td>
+          <td class="num">111.11</td>
+          <td class="num teal">0.00019162</td>
+          <td class="num teal">0.00000259</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-24</td>
+          <td class="num">2.80P</td>
+          <td class="num">0.00125115</td>
+          <td class="num">0.00000044</td>
+          <td class="num">573885.12</td>
+          <td class="num">717.95</td>
+          <td class="num teal">0.00124301</td>
+          <td class="num teal">0.00000814</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-23</td>
+          <td class="num">4.31P</td>
+          <td class="num">0.00191834</td>
+          <td class="num">0.00000044</td>
+          <td class="num">581014.37</td>
+          <td class="num">1114.56</td>
+          <td class="num teal">0.00190979</td>
+          <td class="num teal">0.00000855</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-22</td>
+          <td class="num">6.30P</td>
+          <td class="num">0.0028248</td>
+          <td class="num">0.00000044</td>
+          <td class="num">585602.18</td>
+          <td class="num">1654.16</td>
+          <td class="num teal">0.00279637</td>
+          <td class="num teal">0.00002843</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-21</td>
+          <td class="num">5.01P</td>
+          <td class="num">0.00222501</td>
+          <td class="num">0.00000044</td>
+          <td class="num">590024.98</td>
+          <td class="num">1312.79</td>
+          <td class="num teal">0.00222264</td>
+          <td class="num teal">0.00000237</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-20</td>
+          <td class="num">4.90P</td>
+          <td class="num">0.00218489</td>
+          <td class="num">0.00000044</td>
+          <td class="num">579887.74</td>
+          <td class="num">1266.92</td>
+          <td class="num teal">0.00217371</td>
+          <td class="num teal">0.00001118</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-19</td>
+          <td class="num">5.02P</td>
+          <td class="num">0.0022323</td>
+          <td class="num">0.00000044</td>
+          <td class="num">586256.58</td>
+          <td class="num">1308.67</td>
+          <td class="num teal">0.00222553</td>
+          <td class="num teal">0.00000677</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-18</td>
+          <td class="num">4.25P</td>
+          <td class="num">0.00188835</td>
+          <td class="num">0.00000044</td>
+          <td class="num">581932.26</td>
+          <td class="num">1098.87</td>
+          <td class="num teal">0.00188435</td>
+          <td class="num teal">0.000004</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-17</td>
+          <td class="num">2.46P</td>
+          <td class="num">0.0011017</td>
+          <td class="num">0.00000044</td>
+          <td class="num">579068.90</td>
+          <td class="num">637.93</td>
+          <td class="num teal">0.0010914</td>
+          <td class="num teal">0.0000103</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-16</td>
+          <td class="num">5.22P</td>
+          <td class="num">0.00244869</td>
+          <td class="num">0.00000046</td>
+          <td class="num">583121.86</td>
+          <td class="num">1427.88</td>
+          <td class="num teal">0.0024346</td>
+          <td class="num teal">0.00001409</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-15</td>
+          <td class="num">3.77P</td>
+          <td class="num">0.00179062</td>
+          <td class="num">0.00000047</td>
+          <td class="num">577165.67</td>
+          <td class="num">1033.48</td>
+          <td class="num teal">0.00177295</td>
+          <td class="num teal">0.00001767</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-14</td>
+          <td class="num">3.54P</td>
+          <td class="num">0.00166982</td>
+          <td class="num">0.00000047</td>
+          <td class="num">593276.00</td>
+          <td class="num">990.66</td>
+          <td class="num teal">0.00166145</td>
+          <td class="num teal">0.00000837</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-13</td>
+          <td class="num">3.48P</td>
+          <td class="num">0.00164586</td>
+          <td class="num">0.00000047</td>
+          <td class="num">590263.54</td>
+          <td class="num">971.42</td>
+          <td class="num teal">0.00163612</td>
+          <td class="num teal">0.00000974</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-12</td>
+          <td class="num">2.73P</td>
+          <td class="num">0.00128835</td>
+          <td class="num">0.00000047</td>
+          <td class="num">594045.36</td>
+          <td class="num">765.31</td>
+          <td class="num teal">0.00128243</td>
+          <td class="num teal">0.00000592</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-10</td>
+          <td class="num">4.05P</td>
+          <td class="num">0.00192568</td>
+          <td class="num">0.00000047</td>
+          <td class="num">587464.51</td>
+          <td class="num">1131.24</td>
+          <td class="num teal">0.00190318</td>
+          <td class="num teal">0.0000225</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-09</td>
+          <td class="num">3.62P</td>
+          <td class="num">0.00170539</td>
+          <td class="num">0.00000047</td>
+          <td class="num">584615.56</td>
+          <td class="num">996.98</td>
+          <td class="num teal">0.00170204</td>
+          <td class="num teal">0.00000335</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-08</td>
+          <td class="num">4.19P</td>
+          <td class="num">0.00199453</td>
+          <td class="num">0.00000047</td>
+          <td class="num">588952.10</td>
+          <td class="num">1174.62</td>
+          <td class="num teal">0.00196921</td>
+          <td class="num teal">0.00002532</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-07</td>
+          <td class="num">6.46P</td>
+          <td class="num">0.00304616</td>
+          <td class="num">0.00000047</td>
+          <td class="num">595034.88</td>
+          <td class="num">1812.56</td>
+          <td class="num teal">0.00303389</td>
+          <td class="num teal">0.00001227</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-06</td>
+          <td class="num">6.65P</td>
+          <td class="num">0.00314003</td>
+          <td class="num">0.00000047</td>
+          <td class="num">609517.53</td>
+          <td class="num">1913.88</td>
+          <td class="num teal">0.00312288</td>
+          <td class="num teal">0.00001715</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-05</td>
+          <td class="num">6.00P</td>
+          <td class="num">0.00283543</td>
+          <td class="num">0.00000047</td>
+          <td class="num">612868.95</td>
+          <td class="num">1737.72</td>
+          <td class="num teal">0.00282074</td>
+          <td class="num teal">0.00001469</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-04</td>
+          <td class="num">6.43P</td>
+          <td class="num">0.00304695</td>
+          <td class="num">0.00000047</td>
+          <td class="num">603734.94</td>
+          <td class="num">1839.54</td>
+          <td class="num teal">0.00302271</td>
+          <td class="num teal">0.00002424</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-03</td>
+          <td class="num">4.27P</td>
+          <td class="num">0.00201107</td>
+          <td class="num">0.00000047</td>
+          <td class="num">600788.23</td>
+          <td class="num">1208.21</td>
+          <td class="num teal">0.00200716</td>
+          <td class="num teal">0.00000391</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-02</td>
+          <td class="num">5.68P</td>
+          <td class="num">0.00268729</td>
+          <td class="num">0.00000047</td>
+          <td class="num">608773.88</td>
+          <td class="num">1635.91</td>
+          <td class="num teal">0.00266665</td>
+          <td class="num teal">0.00002064</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-10-01</td>
+          <td class="num">5.86P</td>
+          <td class="num">0.00279537</td>
+          <td class="num">0.00000047</td>
+          <td class="num">594472.56</td>
+          <td class="num">1661.76</td>
+          <td class="num teal">0.00275182</td>
+          <td class="num teal">0.00004355</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-30</td>
+          <td class="num">2.28P</td>
+          <td class="num">0.00107711</td>
+          <td class="num">0.00000047</td>
+          <td class="num">593924.51</td>
+          <td class="num">639.71</td>
+          <td class="num teal">0.00107294</td>
+          <td class="num teal">0.00000417</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-29</td>
+          <td class="num">2.76P</td>
+          <td class="num">0.00129892</td>
+          <td class="num">0.00000047</td>
+          <td class="num">592842.47</td>
+          <td class="num">770.00</td>
+          <td class="num teal">0.00129488</td>
+          <td class="num teal">0.00000404</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-28</td>
+          <td class="num">3.10P</td>
+          <td class="num">0.00146597</td>
+          <td class="num">0.00000047</td>
+          <td class="num">590642.75</td>
+          <td class="num">865.85</td>
+          <td class="num teal">0.00145619</td>
+          <td class="num teal">0.00000978</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-27</td>
+          <td class="num">3.36P</td>
+          <td class="num">0.00158221</td>
+          <td class="num">0.00000047</td>
+          <td class="num">601132.15</td>
+          <td class="num">951.12</td>
+          <td class="num teal">0.00157826</td>
+          <td class="num teal">0.00000395</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-26</td>
+          <td class="num">3.18P</td>
+          <td class="num">0.00150602</td>
+          <td class="num">0.00000047</td>
+          <td class="num">597074.22</td>
+          <td class="num">899.14</td>
+          <td class="num teal">0.00149477</td>
+          <td class="num teal">0.00001125</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-25</td>
+          <td class="num">4.02P</td>
+          <td class="num">0.0019062</td>
+          <td class="num">0.00000047</td>
+          <td class="num">599736.36</td>
+          <td class="num">1143.17</td>
+          <td class="num teal">0.00188993</td>
+          <td class="num teal">0.00001627</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-24</td>
+          <td class="num">4.66P</td>
+          <td class="num">0.00219955</td>
+          <td class="num">0.00000047</td>
+          <td class="num">595965.98</td>
+          <td class="num">1310.80</td>
+          <td class="num teal">0.00218975</td>
+          <td class="num teal">0.0000098</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-23</td>
+          <td class="num">3.95P</td>
+          <td class="num">0.00186712</td>
+          <td class="num">0.00000047</td>
+          <td class="num">612287.39</td>
+          <td class="num">1143.17</td>
+          <td class="num teal">0.00185471</td>
+          <td class="num teal">0.00001241</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-22</td>
+          <td class="num">4.13P</td>
+          <td class="num">0.00196692</td>
+          <td class="num">0.00000047</td>
+          <td class="num">609247.09</td>
+          <td class="num">1198.34</td>
+          <td class="num teal">0.00193845</td>
+          <td class="num teal">0.00002847</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-21</td>
+          <td class="num">5.14P</td>
+          <td class="num">0.00242683</td>
+          <td class="num">0.00000047</td>
+          <td class="num">587780.60</td>
+          <td class="num">1426.39</td>
+          <td class="num teal">0.00241664</td>
+          <td class="num teal">0.00001019</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-20</td>
+          <td class="num">6.38P</td>
+          <td class="num">0.00300482</td>
+          <td class="num">0.00000047</td>
+          <td class="num">570126.45</td>
+          <td class="num">1713.09</td>
+          <td class="num teal">0.0029954</td>
+          <td class="num teal">0.00000942</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-19</td>
+          <td class="num">3.03P</td>
+          <td class="num">0.00144653</td>
+          <td class="num">0.00000047</td>
+          <td class="num">576750.75</td>
+          <td class="num">834.25</td>
+          <td class="num teal">0.00143805</td>
+          <td class="num teal">0.00000848</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-18</td>
+          <td class="num">5.37P</td>
+          <td class="num">0.00265049</td>
+          <td class="num">0.00000049</td>
+          <td class="num">551031.00</td>
+          <td class="num">1460.47</td>
+          <td class="num teal">0.00262761</td>
+          <td class="num teal">0.00002288</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-17</td>
+          <td class="num">2.27P</td>
+          <td class="num">0.00111663</td>
+          <td class="num">0.00000049</td>
+          <td class="num">542237.65</td>
+          <td class="num">605.42</td>
+          <td class="num teal">0.00111146</td>
+          <td class="num teal">0.00000517</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-16</td>
+          <td class="num">3.61P</td>
+          <td class="num">0.00177584</td>
+          <td class="num">0.00000049</td>
+          <td class="num">538826.10</td>
+          <td class="num">956.87</td>
+          <td class="num teal">0.00176824</td>
+          <td class="num teal">0.0000076</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-15</td>
+          <td class="num">4.45P</td>
+          <td class="num">0.00219351</td>
+          <td class="num">0.00000049</td>
+          <td class="num">550037.00</td>
+          <td class="num">1206.50</td>
+          <td class="num teal">0.0021788</td>
+          <td class="num teal">0.00001471</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-14</td>
+          <td class="num">5.29P</td>
+          <td class="num">0.00260555</td>
+          <td class="num">0.00000049</td>
+          <td class="num">551879.45</td>
+          <td class="num">1437.89</td>
+          <td class="num teal">0.00258727</td>
+          <td class="num teal">0.00001828</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-13</td>
+          <td class="num">6.13P</td>
+          <td class="num">0.00302121</td>
+          <td class="num">0.00000049</td>
+          <td class="num">546412.45</td>
+          <td class="num">1650.82</td>
+          <td class="num teal">0.00300118</td>
+          <td class="num teal">0.00002003</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-12</td>
+          <td class="num">6.17P</td>
+          <td class="num">0.00304021</td>
+          <td class="num">0.00000049</td>
+          <td class="num">548851.30</td>
+          <td class="num">1668.57</td>
+          <td class="num teal">0.00302019</td>
+          <td class="num teal">0.00002002</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-11</td>
+          <td class="num">6.44P</td>
+          <td class="num">0.00318021</td>
+          <td class="num">0.00000049</td>
+          <td class="num">546142.65</td>
+          <td class="num">1736.80</td>
+          <td class="num teal">0.00315162</td>
+          <td class="num teal">0.00002859</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-10</td>
+          <td class="num">4.08P</td>
+          <td class="num">0.00200655</td>
+          <td class="num">0.00000049</td>
+          <td class="num">554449.65</td>
+          <td class="num">1112.50</td>
+          <td class="num teal">0.00199528</td>
+          <td class="num teal">0.00001127</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-09</td>
+          <td class="num">6.10P</td>
+          <td class="num">0.00300735</td>
+          <td class="num">0.00000049</td>
+          <td class="num">559600.70</td>
+          <td class="num">1682.91</td>
+          <td class="num teal">0.00298384</td>
+          <td class="num teal">0.00002351</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-08</td>
+          <td class="num">3.35P</td>
+          <td class="num">0.0016509</td>
+          <td class="num">0.00000049</td>
+          <td class="num">559164.05</td>
+          <td class="num">923.07</td>
+          <td class="num teal">0.00163737</td>
+          <td class="num teal">0.00001353</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-07</td>
+          <td class="num">5.84P</td>
+          <td class="num">0.00286607</td>
+          <td class="num">0.00000049</td>
+          <td class="num">565216.80</td>
+          <td class="num">1619.94</td>
+          <td class="num teal">0.0028596</td>
+          <td class="num teal">0.00000647</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-06</td>
+          <td class="num">3.63P</td>
+          <td class="num">0.00178529</td>
+          <td class="num">0.00000049</td>
+          <td class="num">567492.35</td>
+          <td class="num">1013.10</td>
+          <td class="num teal">0.0017785</td>
+          <td class="num teal">0.00000679</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-05</td>
+          <td class="num">4.23P</td>
+          <td class="num">0.00210837</td>
+          <td class="num">0.00000049</td>
+          <td class="num">565032.20</td>
+          <td class="num">1191.24</td>
+          <td class="num teal">0.00209836</td>
+          <td class="num teal">0.00001001</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-04</td>
+          <td class="num">4.81P</td>
+          <td class="num">0.0023943</td>
+          <td class="num">0.00000049</td>
+          <td class="num">574890.55</td>
+          <td class="num">1376.41</td>
+          <td class="num teal">0.00238623</td>
+          <td class="num teal">0.00000807</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-03</td>
+          <td class="num">5.71P</td>
+          <td class="num">0.00284373</td>
+          <td class="num">0.00000049</td>
+          <td class="num">551922.05</td>
+          <td class="num">1569.45</td>
+          <td class="num teal">0.00283121</td>
+          <td class="num teal">0.00001252</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-02</td>
+          <td class="num">5.44P</td>
+          <td class="num">0.00271274</td>
+          <td class="num">0.00000049</td>
+          <td class="num">546682.25</td>
+          <td class="num">1482.98</td>
+          <td class="num teal">0.00269701</td>
+          <td class="num teal">0.00001573</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-09-01</td>
+          <td class="num">5.14P</td>
+          <td class="num">0.00255833</td>
+          <td class="num">0.00000049</td>
+          <td class="num">555315.85</td>
+          <td class="num">1420.64</td>
+          <td class="num teal">0.00254613</td>
+          <td class="num teal">0.0000122</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-31</td>
+          <td class="num">4.58P</td>
+          <td class="num">0.00228349</td>
+          <td class="num">0.00000049</td>
+          <td class="num">554378.65</td>
+          <td class="num">1265.86</td>
+          <td class="num teal">0.00227248</td>
+          <td class="num teal">0.00001101</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-30</td>
+          <td class="num">5.75P</td>
+          <td class="num">0.00286372</td>
+          <td class="num">0.00000049</td>
+          <td class="num">554577.45</td>
+          <td class="num">1588.13</td>
+          <td class="num teal">0.00285225</td>
+          <td class="num teal">0.00001147</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-29</td>
+          <td class="num">5.69P</td>
+          <td class="num">0.00284875</td>
+          <td class="num">0.0000005</td>
+          <td class="num">551304.35</td>
+          <td class="num">1570.52</td>
+          <td class="num teal">0.00282145</td>
+          <td class="num teal">0.0000273</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-28</td>
+          <td class="num">5.75P</td>
+          <td class="num">0.00286687</td>
+          <td class="num">0.00000049</td>
+          <td class="num">566068.80</td>
+          <td class="num">1622.78</td>
+          <td class="num teal">0.00285096</td>
+          <td class="num teal">0.00001591</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-27</td>
+          <td class="num">1.88P</td>
+          <td class="num">0.00093449</td>
+          <td class="num">0.00000049</td>
+          <td class="num">562043.10</td>
+          <td class="num">525.19</td>
+          <td class="num teal">0.00092945</td>
+          <td class="num teal">0.00000504</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-26</td>
+          <td class="num">0</td>
+          <td class="num">0.00000605</td>
+          <td class="num">0</td>
+          <td class="num">560225.50</td>
+          <td class="num">3.34</td>
+          <td class="num teal">0</td>
+          <td class="num teal">0.00000605</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-25</td>
+          <td class="num">5.38P</td>
+          <td class="num">0.00268087</td>
+          <td class="num">0.00000049</td>
+          <td class="num">567790.55</td>
+          <td class="num">1522.17</td>
+          <td class="num teal">0.00266506</td>
+          <td class="num teal">0.00001581</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-24</td>
+          <td class="num">4.60P</td>
+          <td class="num">0.00229347</td>
+          <td class="num">0.00000049</td>
+          <td class="num">550413.30</td>
+          <td class="num">1262.31</td>
+          <td class="num teal">0.00228211</td>
+          <td class="num teal">0.00001136</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-23</td>
+          <td class="num">2.19P</td>
+          <td class="num">0.00108682</td>
+          <td class="num">0.00000049</td>
+          <td class="num">546103.60</td>
+          <td class="num">593.49</td>
+          <td class="num teal">0.00108128</td>
+          <td class="num teal">0.00000554</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-22</td>
+          <td class="num">4.87P</td>
+          <td class="num">0.00240028</td>
+          <td class="num">0.00000049</td>
+          <td class="num">551741.00</td>
+          <td class="num">1324.29</td>
+          <td class="num teal">0.00238374</td>
+          <td class="num teal">0.00001654</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-21</td>
+          <td class="num">4.06P</td>
+          <td class="num">0.00200436</td>
+          <td class="num">0.00000049</td>
+          <td class="num">540519.45</td>
+          <td class="num">1083.39</td>
+          <td class="num teal">0.00198533</td>
+          <td class="num teal">0.00001903</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-20</td>
+          <td class="num">6.00P</td>
+          <td class="num">0.00294233</td>
+          <td class="num">0.00000049</td>
+          <td class="num">501554.65</td>
+          <td class="num">1475.73</td>
+          <td class="num teal">0.00293564</td>
+          <td class="num teal">0.00000669</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-19</td>
+          <td class="num">4.33P</td>
+          <td class="num">0.00214189</td>
+          <td class="num">0.00000049</td>
+          <td class="num">457101.55</td>
+          <td class="num">979.02</td>
+          <td class="num teal">0.00211882</td>
+          <td class="num teal">0.00002307</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-18</td>
+          <td class="num">4.22P</td>
+          <td class="num">0.00208397</td>
+          <td class="num">0.00000049</td>
+          <td class="num">455369.15</td>
+          <td class="num">948.91</td>
+          <td class="num teal">0.00206388</td>
+          <td class="num teal">0.00002009</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-17</td>
+          <td class="num">4.80P</td>
+          <td class="num">0.00235915</td>
+          <td class="num">0.00000049</td>
+          <td class="num">451052.35</td>
+          <td class="num">1064.08</td>
+          <td class="num teal">0.00234958</td>
+          <td class="num teal">0.00000957</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-16</td>
+          <td class="num">3.88P</td>
+          <td class="num">0.00190898</td>
+          <td class="num">0.00000049</td>
+          <td class="num">447672.75</td>
+          <td class="num">854.56</td>
+          <td class="num teal">0.001899</td>
+          <td class="num teal">0.00000998</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-15</td>
+          <td class="num">6.41P</td>
+          <td class="num">0.00315239</td>
+          <td class="num">0.00000049</td>
+          <td class="num">447782.80</td>
+          <td class="num">1411.55</td>
+          <td class="num teal">0.00313594</td>
+          <td class="num teal">0.00001645</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-14</td>
+          <td class="num">6.42P</td>
+          <td class="num">0.00316367</td>
+          <td class="num">0.00000049</td>
+          <td class="num">448279.80</td>
+          <td class="num">1418.15</td>
+          <td class="num teal">0.00314021</td>
+          <td class="num teal">0.00002346</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-13</td>
+          <td class="num">6.05P</td>
+          <td class="num">0.00298803</td>
+          <td class="num">0.00000049</td>
+          <td class="num">451485.45</td>
+          <td class="num">1349.00</td>
+          <td class="num teal">0.00296186</td>
+          <td class="num teal">0.00002617</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-12</td>
+          <td class="num">6.65P</td>
+          <td class="num">0.00327901</td>
+          <td class="num">0.00000049</td>
+          <td class="num">453888.80</td>
+          <td class="num">1488.30</td>
+          <td class="num teal">0.00325326</td>
+          <td class="num teal">0.00002575</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-11</td>
+          <td class="num">5.74P</td>
+          <td class="num">0.00282004</td>
+          <td class="num">0.00000049</td>
+          <td class="num">455255.55</td>
+          <td class="num">1283.82</td>
+          <td class="num teal">0.00280846</td>
+          <td class="num teal">0.00001158</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-10</td>
+          <td class="num">6.41P</td>
+          <td class="num">0.00315179</td>
+          <td class="num">0.00000049</td>
+          <td class="num">461808.85</td>
+          <td class="num">1455.50</td>
+          <td class="num teal">0.00313617</td>
+          <td class="num teal">0.00001562</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-09</td>
+          <td class="num">6.20P</td>
+          <td class="num">0.00304878</td>
+          <td class="num">0.00000049</td>
+          <td class="num">460630.25</td>
+          <td class="num">1404.31</td>
+          <td class="num teal">0.00303748</td>
+          <td class="num teal">0.0000113</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-08</td>
+          <td class="num">5.38P</td>
+          <td class="num">0.00268093</td>
+          <td class="num">0.00000049</td>
+          <td class="num">461127.25</td>
+          <td class="num">1236.18</td>
+          <td class="num teal">0.00265941</td>
+          <td class="num teal">0.00002152</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-07</td>
+          <td class="num">4.81P</td>
+          <td class="num">0.00238438</td>
+          <td class="num">0.00000049</td>
+          <td class="num">458901.40</td>
+          <td class="num">1094.18</td>
+          <td class="num teal">0.00237464</td>
+          <td class="num teal">0.00000974</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-05</td>
+          <td class="num">0</td>
+          <td class="num">0.00000035</td>
+          <td class="num">0</td>
+          <td class="num">455873.25</td>
+          <td class="num">0.14</td>
+          <td class="num teal">0</td>
+          <td class="num teal">0.00000035</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-04</td>
+          <td class="num">5.20P</td>
+          <td class="num">0.00259817</td>
+          <td class="num">0.00000049</td>
+          <td class="num">452788.30</td>
+          <td class="num">1176.40</td>
+          <td class="num teal">0.00257059</td>
+          <td class="num teal">0.00002758</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-03</td>
+          <td class="num">6.49P</td>
+          <td class="num">0.00322929</td>
+          <td class="num">0.00000049</td>
+          <td class="num">446806.55</td>
+          <td class="num">1442.86</td>
+          <td class="num teal">0.00320464</td>
+          <td class="num teal">0.00002465</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-02</td>
+          <td class="num">4.17P</td>
+          <td class="num">0.00206818</td>
+          <td class="num">0.00000049</td>
+          <td class="num">449430.00</td>
+          <td class="num">929.46</td>
+          <td class="num teal">0.00205809</td>
+          <td class="num teal">0.00001009</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-08-01</td>
+          <td class="num">6.42P</td>
+          <td class="num">0.00319942</td>
+          <td class="num">0.00000049</td>
+          <td class="num">447655.00</td>
+          <td class="num">1432.21</td>
+          <td class="num teal">0.00317346</td>
+          <td class="num teal">0.00002596</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-31</td>
+          <td class="num">6.54P</td>
+          <td class="num">0.00325573</td>
+          <td class="num">0.00000049</td>
+          <td class="num">455092.25</td>
+          <td class="num">1481.63</td>
+          <td class="num teal">0.00323161</td>
+          <td class="num teal">0.00002412</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-30</td>
+          <td class="num">6.29P</td>
+          <td class="num">0.00311974</td>
+          <td class="num">0.00000049</td>
+          <td class="num">456977.30</td>
+          <td class="num">1425.61</td>
+          <td class="num teal">0.00310765</td>
+          <td class="num teal">0.00001209</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-29</td>
+          <td class="num">2.77P</td>
+          <td class="num">0.00138257</td>
+          <td class="num">0.00000049</td>
+          <td class="num">455820.00</td>
+          <td class="num">630.20</td>
+          <td class="num teal">0.00136934</td>
+          <td class="num teal">0.00001323</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-28</td>
+          <td class="num">5.79P</td>
+          <td class="num">0.00289187</td>
+          <td class="num">0.00000049</td>
+          <td class="num">449643.00</td>
+          <td class="num">1300.29</td>
+          <td class="num teal">0.00285994</td>
+          <td class="num teal">0.00003193</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-27</td>
+          <td class="num">5.60P</td>
+          <td class="num">0.00278223</td>
+          <td class="num">0.00000049</td>
+          <td class="num">463264.35</td>
+          <td class="num">1288.86</td>
+          <td class="num teal">0.00276509</td>
+          <td class="num teal">0.00001714</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-26</td>
+          <td class="num">5.61P</td>
+          <td class="num">0.00277553</td>
+          <td class="num">0.00000049</td>
+          <td class="num">457925.15</td>
+          <td class="num">1270.97</td>
+          <td class="num teal">0.00276424</td>
+          <td class="num teal">0.00001129</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-25</td>
+          <td class="num">5.11P</td>
+          <td class="num">0.00252389</td>
+          <td class="num">0.00000049</td>
+          <td class="num">454644.95</td>
+          <td class="num">1147.43</td>
+          <td class="num teal">0.00250556</td>
+          <td class="num teal">0.00001833</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-24</td>
+          <td class="num">5.79P</td>
+          <td class="num">0.00285079</td>
+          <td class="num">0.00000049</td>
+          <td class="num">461602.95</td>
+          <td class="num">1315.91</td>
+          <td class="num teal">0.00283908</td>
+          <td class="num teal">0.00001171</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-23</td>
+          <td class="num">5.87P</td>
+          <td class="num">0.00289618</td>
+          <td class="num">0.00000049</td>
+          <td class="num">466860.50</td>
+          <td class="num">1352.05</td>
+          <td class="num teal">0.00287999</td>
+          <td class="num teal">0.00001619</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-22</td>
+          <td class="num">5.61P</td>
+          <td class="num">0.00277517</td>
+          <td class="num">0.00000049</td>
+          <td class="num">469679.20</td>
+          <td class="num">1303.42</td>
+          <td class="num teal">0.00275326</td>
+          <td class="num teal">0.00002191</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-21</td>
+          <td class="num">4.47P</td>
+          <td class="num">0.00220153</td>
+          <td class="num">0.00000049</td>
+          <td class="num">467151.60</td>
+          <td class="num">1028.43</td>
+          <td class="num teal">0.00219203</td>
+          <td class="num teal">0.0000095</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-15</td>
+          <td class="num">0</td>
+          <td class="num">0.00000189</td>
+          <td class="num">0</td>
+          <td class="num">458404.40</td>
+          <td class="num">0.85</td>
+          <td class="num teal">0</td>
+          <td class="num teal">0.00000189</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-14</td>
+          <td class="num">4.94P</td>
+          <td class="num">0.00245005</td>
+          <td class="num">0.00000049</td>
+          <td class="num">444907.30</td>
+          <td class="num">1089.99</td>
+          <td class="num teal">0.0024248</td>
+          <td class="num teal">0.00002525</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-13</td>
+          <td class="num">6.23P</td>
+          <td class="num">0.00306822</td>
+          <td class="num">0.00000049</td>
+          <td class="num">448176.85</td>
+          <td class="num">1375.06</td>
+          <td class="num teal">0.00305378</td>
+          <td class="num teal">0.00001444</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-12</td>
+          <td class="num">6.05P</td>
+          <td class="num">0.00295784</td>
+          <td class="num">0.00000048</td>
+          <td class="num">454087.60</td>
+          <td class="num">1343.11</td>
+          <td class="num teal">0.00294161</td>
+          <td class="num teal">0.00001623</td>
+          <td class="num">0</td>
+        </tr>
+
+        <tr>
+          <td>2026-07-11</td>
+          <td class="num">174T</td>
+          <td class="num">0.00008087</td>
+          <td class="num">0.00000046</td>
+          <td class="num">455504.05</td>
+          <td class="num">36.78</td>
+          <td class="num teal">0.00008087</td>
+          <td class="num teal">0</td>
+          <td class="num">0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">币价/总收益(CNY) 由 API 返回的 USD 按汇率 ≈7.1 换算，与官网实时汇率可能略有差异。</p>
+  </section>
 
   <!-- 矿工列表 -->
   <section>
@@ -2418,204 +4114,6 @@
           <td class="num">0%</td>
           <td>2026-10-31 16:35:41</td>
           <td class="num">0</td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 收益明细 -->
-  <section>
-    <h2>💰 近期收益明细</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>日期</th>
-            <th class="num">收益 (BTC)</th>
-            <th class="num">算力</th>
-          </tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td>2026-12-05</td>
-          <td class="num">0</td>
-          <td class="num">16289061152.23</td>
-        </tr>
-
-        <tr>
-          <td>2026-12-04</td>
-          <td class="num">0</td>
-          <td class="num">65651432067976.15</td>
-        </tr>
-
-        <tr>
-          <td>2026-12-03</td>
-          <td class="num">0</td>
-          <td class="num">61560230746327.42</td>
-        </tr>
-
-        <tr>
-          <td>2026-12-02</td>
-          <td class="num">0</td>
-          <td class="num">2317933401963.33</td>
-        </tr>
-
-        <tr>
-          <td>2026-12-01</td>
-          <td class="num">0</td>
-          <td class="num">8907469477836.41</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-30</td>
-          <td class="num">0</td>
-          <td class="num">48641579959752.62</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-29</td>
-          <td class="num">0</td>
-          <td class="num">31978074014278.54</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-28</td>
-          <td class="num">0</td>
-          <td class="num">3238536162706379</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-27</td>
-          <td class="num">0</td>
-          <td class="num">2174080630662637</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-26</td>
-          <td class="num">0</td>
-          <td class="num">2881065792869547.5</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-25</td>
-          <td class="num">0</td>
-          <td class="num">3131498502129121</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-24</td>
-          <td class="num">0</td>
-          <td class="num">1625795718996684</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-23</td>
-          <td class="num">0</td>
-          <td class="num">2653883682272148.5</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-22</td>
-          <td class="num">0</td>
-          <td class="num">1951989869741634</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-21</td>
-          <td class="num">0</td>
-          <td class="num">3455659167202478.5</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-20</td>
-          <td class="num">0</td>
-          <td class="num">2904748866105313.5</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-19</td>
-          <td class="num">0</td>
-          <td class="num">1484853802923895.5</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-18</td>
-          <td class="num">0</td>
-          <td class="num">1452381966743439.75</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-17</td>
-          <td class="num">0</td>
-          <td class="num">3532623555853947.5</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-16</td>
-          <td class="num">0</td>
-          <td class="num">3593858208990494.5</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-15</td>
-          <td class="num">0</td>
-          <td class="num">3546212297893672.5</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-14</td>
-          <td class="num">0</td>
-          <td class="num">2452366209199685</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-13</td>
-          <td class="num">0</td>
-          <td class="num">3015130060097332.5</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-12</td>
-          <td class="num">0</td>
-          <td class="num">3993659572883438</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-11</td>
-          <td class="num">0</td>
-          <td class="num">3670584370122612.5</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-10</td>
-          <td class="num">0</td>
-          <td class="num">2151636544140762.75</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-08</td>
-          <td class="num">0</td>
-          <td class="num">536944467291765.56</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-07</td>
-          <td class="num">0</td>
-          <td class="num">3145639646955171</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-06</td>
-          <td class="num">0</td>
-          <td class="num">4097404399748771</td>
-        </tr>
-
-        <tr>
-          <td>2026-11-05</td>
-          <td class="num">0</td>
-          <td class="num">3690850201941903.5</td>
         </tr>
         </tbody>
       </table>

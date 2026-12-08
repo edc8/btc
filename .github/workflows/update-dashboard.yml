@@ -2,7 +2,6 @@ name: Update ViaBTC Observer Dashboard
 
 on:
   schedule:
-    # 每 10 分钟（UTC）
     - cron: "*/10 * * * *"
   workflow_dispatch:
   push:
@@ -32,7 +31,6 @@ jobs:
       - name: Fetch data & generate HTML
         env:
           VIABTC_ACCESS_KEY: ${{ secrets.VIABTC_ACCESS_KEY }}
-          # 输出到仓库根目录 index.html（适配扁平结构）
           OUTPUT_DIR: .
         run: |
           python fetch_dashboard.py
@@ -55,7 +53,6 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # 扁平结构：把整个仓库根当作站点（主要用 index.html）
           path: .
 
       - name: Deploy to GitHub Pages

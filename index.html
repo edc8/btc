@@ -1,466 +1,105 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ViaBTC BTC 矿池监控中心</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViaBTC · Mining Monitor</title>
 <style>
-:root {
-  --bg:#08111e;
-  --panel:#111f32;
-  --panel2:#14253b;
-  --border:#263b55;
-  --text:#eaf2ff;
-  --muted:#91a5bd;
-  --blue:#48baff;
-  --green:#35d49a;
-  --yellow:#f4c66b;
-  --red:#ff7373;
-}
-*{box-sizing:border-box}
-body {
-  margin:0;
-  background:radial-gradient(ellipse at 20% 0%,#18304d 0,transparent 45%),var(--bg);
-  color:var(--text);
-  font:14px/1.6 "Microsoft YaHei",Arial,sans-serif;
-}
-header {
-  padding:22px max(20px,calc((100vw - 1250px)/2));
-  border-bottom:1px solid var(--border);
-  background:#091525e8;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-}
-.logo{font-size:19px;font-weight:800;letter-spacing:2px}
-.logo span{color:var(--blue)}
-.subtitle{font-size:12px;color:var(--muted)}
-.actions{display:flex;align-items:center;gap:12px}
-.status{color:var(--green);font-size:12px}
-button {
-  background:#19334e;
-  color:var(--text);
-  border:1px solid #345473;
-  padding:9px 16px;
-  border-radius:8px;
-  cursor:pointer;
-}
-button:hover{border-color:var(--blue)}
-main{max-width:1250px;margin:28px auto;padding:0 18px}
-.heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:20px;
-}
-h1{font-size:23px;margin:0}
-h2{font-size:16px;margin:0 0 16px}
-.muted{color:var(--muted);font-size:12px}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;
-}
-.card,.section {
-  background:linear-gradient(145deg,var(--panel2),var(--panel));
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:19px;
-  min-width:0;
-}
-.label{font-size:12px;color:var(--muted)}
-.value{
-  font-size:26px;
-  font-weight:750;
-  margin:8px 0 2px;
-  overflow-wrap:anywhere;
-}
-.unit{font-size:12px;color:var(--muted)}
-.section{margin-top:17px}
-.mini-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:13px;
-}
-.mini{
-  background:#0b192a;
-  border:1px solid #263d57;
-  padding:16px;
-  border-radius:10px;
-}
-.mini .value{font-size:23px}
-.green{color:var(--green)}
-.blue{color:var(--blue)}
-.yellow{color:var(--yellow)}
-.red{color:var(--red)}
-.chart-wrap{
-  width:100%;
-  height:280px;
-  background:#0a1727;
-  border:1px solid var(--border);
-  border-radius:10px;
-  overflow:hidden;
-}
-#chart{width:100%;height:100%;display:block}
-.chart-info{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:12px;
-}
-.details{
-  margin-top:12px;
-  padding:13px;
-  border-radius:8px;
-  background:#091726;
-  overflow-wrap:anywhere;
-}
-footer{
-  max-width:1250px;
-  margin:30px auto;
-  padding:0 18px;
-  color:var(--muted);
-  font-size:12px;
-}
-@media(max-width:850px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:500px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .card{padding:13px}
-  .value{font-size:20px}
-  .mini-grid{gap:8px}
-  .mini{padding:11px}
-  .mini .value{font-size:19px}
-  h1{font-size:19px}
-}
+:root{color-scheme:dark;--bg:#08111f;--panel:#111e30;--line:#24364d;--muted:#91a4bd;--text:#eaf2ff;--cyan:#51c7f5;--green:#32d399;--amber:#f6c76b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#142b46 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,"Microsoft YaHei",Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(20px,calc((100vw - 1200px)/2));border-bottom:1px solid var(--line);background:#091423cc;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
+.brand{font-weight:800;letter-spacing:.08em;font-size:17px}.brand span{color:var(--cyan)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.actions{display:flex;align-items:center;gap:12px}.pill{color:var(--green);font-size:12px}.btn{border:1px solid #31506e;background:#172b42;color:var(--text);padding:9px 14px;border-radius:9px;cursor:pointer}.btn:hover{border-color:var(--cyan)}
+main{max-width:1200px;margin:26px auto;padding:0 18px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:end;margin-bottom:18px}.topline h1{font-size:23px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card,.section{background:linear-gradient(145deg,#14243a,#0e1a2b);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 10px 30px #0002}.label{color:var(--muted);font-size:12px}.value{font-size:26px;font-weight:750;margin:8px 0 2px;overflow-wrap:anywhere}.unit{color:var(--muted);font-size:12px}.section{margin-top:16px}.section h2{font-size:15px;margin:0 0 12px}.status{font-size:12px;color:var(--amber);margin:10px 0}.endpoint{border-top:1px solid var(--line);padding:12px 0}.endpoint:first-of-type{border-top:0}.endpoint code{color:var(--cyan);overflow-wrap:anywhere}.endpoint pre,.textdump{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;background:#081321;padding:12px;border-radius:8px;color:#cbd8e8;font-size:12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:920px;font-variant-numeric:tabular-nums}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:#172b42;color:#b9cce2;font-size:12px;position:sticky;top:0}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#18304a}tbody tr:last-child td{border-bottom:0}.empty{padding:20px;color:var(--muted);text-align:center}
+footer{max-width:1200px;margin:20px auto 40px;padding:0 18px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:15px 18px}.topline{align-items:start;flex-direction:column}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.value{font-size:20px}.brand{font-size:14px}.btn{padding:8px 10px}}
 </style>
 </head>
 <body>
-
-<header>
-  <div>
-    <div class="logo"><span>VIABTC</span> · MINING MONITOR</div>
-    <div class="subtitle">BTC 矿池账户实时监控中心</div>
-  </div>
-  <div class="actions">
-    <span class="status" id="status">● 正在加载</span>
-    <button onclick="loadData()">立即刷新</button>
-  </div>
-</header>
-
+<header><div><div class="brand"><span>VIABTC</span> · MINING MONITOR</div><div class="sub">Observer 数据监控面板</div></div><div class="actions"><span class="pill" id="live">● 等待数据</span><button class="btn" id="refresh">立即刷新</button></div></header>
 <main>
-
-  <div class="heading">
-    <div>
-      <h1>矿池账户概览</h1>
-      <div class="muted" id="account">账户：等待数据</div>
-    </div>
-    <div class="muted" id="updated">最后更新：--</div>
-  </div>
-
-  <!-- 算力 -->
-  <div class="grid">
-
-    <div class="card">
-      <div class="label">10 分钟平均算力</div>
-      <div class="value blue" id="hash10">--</div>
-      <div class="unit" id="unit10">等待接口数据</div>
-    </div>
-
-    <div class="card">
-      <div class="label">1 小时平均算力</div>
-      <div class="value blue" id="hash1h">--</div>
-      <div class="unit">ViaBTC Observer</div>
-    </div>
-
-    <div class="card">
-      <div class="label">24 小时平均算力</div>
-      <div class="value blue" id="hash24">--</div>
-      <div class="unit">ViaBTC Observer</div>
-    </div>
-
-    <div class="card">
-      <div class="label">账户余额</div>
-      <div class="value green" id="balance">--</div>
-      <div class="unit">BTC</div>
-    </div>
-
-  </div>
-
-  <!-- 矿工 -->
-  <div class="section">
-    <h2>矿工运行状态</h2>
-
-    <div class="mini-grid">
-
-      <div class="mini">
-        <div class="label">活跃矿工</div>
-        <div class="value green" id="active">--</div>
-      </div>
-
-      <div class="mini">
-        <div class="label">离线矿工</div>
-        <div class="value yellow" id="inactive">--</div>
-      </div>
-
-      <div class="mini">
-        <div class="label">无效矿工</div>
-        <div class="value red" id="invalid">--</div>
-      </div>
-
-    </div>
-
-    <div class="details">
-      <div class="label">矿工总数</div>
-      <div class="value" id="workers">--</div>
-    </div>
-  </div>
-
-  <!-- 收益 -->
-  <div class="section">
-    <h2>账户收益统计</h2>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="label">24 小时收益</div>
-        <div class="value green" id="profit24">--</div>
-        <div class="unit">BTC</div>
-      </div>
-
-      <div class="card">
-        <div class="label">累计总收益</div>
-        <div class="value green" id="profitTotal">--</div>
-        <div class="unit">BTC</div>
-      </div>
-
-      <div class="card">
-        <div class="label">24 小时目标收益</div>
-        <div class="value" id="target">--</div>
-        <div class="unit">BTC</div>
-      </div>
-
-      <div class="card">
-        <div class="label">FB 累计赠送收益</div>
-        <div class="value yellow" id="giftTotal">--</div>
-        <div class="unit">FB</div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- 算力曲线 -->
-  <div class="section">
-    <h2>历史算力曲线</h2>
-    <div class="muted">数据来源：/res/observer/hashrate/chart</div>
-
-    <div class="chart-wrap" style="margin-top:15px">
-      <svg id="chart" viewBox="0 0 1000 280"
-           preserveAspectRatio="none">
-        <text x="500" y="140" fill="#91a5bd"
-              text-anchor="middle">等待算力历史数据</text>
-      </svg>
-    </div>
-
-    <div class="chart-info">
-      <span class="muted" id="chartCount">数据点：--</span>
-      <span class="muted" id="chartMax">最高算力：--</span>
-    </div>
-  </div>
-
-  <!-- 其他信息 -->
-  <div class="section">
-    <h2>接口采集状态</h2>
-    <div id="message" class="muted">正在读取 data.json</div>
-    <div class="details">
-      <div class="label">拒绝率</div>
-      <div class="value" id="reject">未提供</div>
-      <div class="unit">当前采集数据没有确认独立拒绝率字段</div>
-    </div>
-    <div class="details">
-      <div class="label">接口响应数量</div>
-      <div class="value" id="responseCount">--</div>
-    </div>
-  </div>
-
+ <div class="topline"><div><h1>矿池账户概览</h1><div class="muted">仅展示观察者页面实际返回的数据，不生成模拟数值</div></div><div class="muted" id="updated">最后更新：--</div></div>
+ <div class="grid" id="metrics">
+  <div class="card"><div class="label">当前算力</div><div class="value">--</div><div class="unit">等待采集</div></div>
+  <div class="card"><div class="label">在线矿工</div><div class="value">--</div><div class="unit">等待采集</div></div>
+  <div class="card"><div class="label">拒绝率</div><div class="value">--</div><div class="unit">等待采集</div></div>
+  <div class="card"><div class="label">账户收益 / 余额</div><div class="value">--</div><div class="unit">等待采集</div></div>
+ </div>
+ <div class="section"><h2>每日收益明细</h2><div class="muted">数据来自 ViaBTC「收益概览」页面；按日期倒序展示。</div><div id="profitStatus" class="status">等待采集每日收益数据。</div><div class="table-wrap"><table><thead><tr><th>日期</th><th>算力</th><th>总收益</th><th>单位收益(TH/s)</th><th>币价(CNY)</th><th>总收益(CNY)</th><th>PPS收益</th><th>PPLNS收益</th><th>SOLO收益</th></tr></thead><tbody id="profitRows"><tr><td colspan="9" class="empty">尚无每日收益数据</td></tr></tbody></table></div></div>
+ <div class="section"><h2>采集状态</h2><div class="status" id="message">正在等待 GitHub Actions 首次采集。</div><div class="muted" id="meta"></div></div>
+ <div class="section"><h2>收益概览页面文本（诊断）</h2><pre class="textdump" id="profitText">尚无数据</pre></div>
+ <div class="section"><h2>接口返回数据</h2><div class="muted">这里列出浏览器加载观察者页面时捕获到的 JSON / XHR / Fetch 响应，便于确认真实字段。</div><div id="responses"></div></div>
+ <div class="section"><h2>首页可见文本</h2><pre class="textdump" id="visible">尚无数据</pre></div>
 </main>
-
-<footer>
-  ViaBTC Observer Monitor · 数据仅来自实际接口返回。
-  浏览器每 30 秒检查一次数据文件，GitHub Actions 按配置周期采集。
-  页面刷新不代表后台已经产生新的采集数据。
-</footer>
-
+<footer>页面每 30 秒检查一次 data.json。数据采集由 GitHub Actions 定时执行，显示更新时间以实际采集结果为准。</footer>
 <script>
-const $ = id => document.getElementById(id);
-
-function fmt(value, digits=8) {
-  if(value === undefined || value === null || value === "") return "--";
-  const n = Number(value);
-  if(!Number.isFinite(n)) return String(value);
-  return n.toLocaleString("en-US", {
-    maximumFractionDigits: digits
-  });
+const $=id=>document.getElementById(id);
+function flatten(x,out=[]){if(Array.isArray(x)){x.forEach(v=>flatten(v,out));}else if(x&&typeof x==="object"){for(const [k,v] of Object.entries(x)){if(v&&typeof v==="object")flatten(v,out);else out.push([k,String(v)]);}}return out;}
+function pick(items,regex){return items.find(([k,v])=>regex.test(k))?.[1];}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+const wanted=["日期","算力","总收益","单位收益(TH/s)","币价(CNY)","总收益(CNY)","PPS收益","PPLNS收益","SOLO收益"];
+function normalizeHeader(s){return String(s||"").replace(/\s/g,"").replace(/（/g,"(").replace(/）/g,")").toLowerCase();}
+function renderProfitTables(tables){
+ const aliases=[
+  ["日期",["日期","date","day"]],
+  ["算力",["算力","hashrate","hash_rate"]],
+  ["总收益",["总收益","totalprofit","total_profit","profit"]],
+  ["单位收益(TH/s)",["单位收益(th/s)","单位收益","profitperth","unitprofit"]],
+  ["币价(CNY)",["币价(cny)","币价","price(cny)","price"]],
+  ["总收益(CNY)",["总收益(cny)","收益(cny)","total(cny)","totalprofitcny"]],
+  ["PPS收益",["pps收益","ppsprofit","pps"]],
+  ["PPLNS收益",["pplns收益","pplnsprofit","pplns"]],
+  ["SOLO收益",["solo收益","soloprofit","solo"]]
+ ];
+ let all=[];
+ for(const t of (tables||[])){
+   const hs=(t.headers||[]).map(normalizeHeader);
+   let dateIdx=hs.findIndex(h=>h==="日期"||h==="date"||h==="day");
+   if(dateIdx<0 && (t.rows||[]).some(r=>r.length>=9)) dateIdx=0;
+   for(const row of (t.rows||[])){
+     if(!row||row.length<2) continue;
+     if(row.join("").includes("日期") && row.join("").includes("算力")) continue;
+     let vals=[];
+     if(hs.length){
+       vals=aliases.map(([label,keys])=>{
+         let idx=hs.findIndex(h=>keys.some(k=>h===normalizeHeader(k)));
+         return idx>=0?(row[idx]??""):"";
+       });
+     } else if(row.length>=9) vals=row.slice(0,9);
+     else continue;
+     if(!vals[0] && dateIdx>=0) vals[0]=row[dateIdx]||"";
+     if(vals[0]) all.push(vals);
+   }
+ }
+ const seen=new Set();
+ all=all.filter(r=>{const k=r.join("|");if(seen.has(k))return false;seen.add(k);return true;});
+ all.sort((a,b)=>String(b[0]).localeCompare(String(a[0])));
+ $("profitRows").innerHTML=all.length?all.map(r=>"<tr>"+r.map(v=>"<td>"+esc(v||"—")+"</td>").join("")+"</tr>").join(""):'<tr><td colspan="9" class="empty">尚未从收益概览页面识别到每日明细。请查看下方页面文本和接口响应，确认页面是否成功加载。</td></tr>';
+ $("profitStatus").textContent=all.length?`已识别 ${all.length} 条每日收益记录。`:"暂未识别到表格数据；采集器已访问收益概览页面，可能需要根据实际接口字段再适配。";
 }
-
-function getResponse(data, path) {
-  return (data.responses || []).find(item =>
-    (item.url || "").includes(path)
-  );
+function render(d){
+ const pairs=[]; (d.responses||[]).filter(r=>r.section!=="profit").forEach(r=>flatten(r.data,pairs));
+ const candidates=[
+  ["当前算力",/(hash.?rate|hashrate|hash_rate|算力)/i],
+  ["在线矿工",/(online.?worker|worker.?online|online.?miner|在线矿工)/i],
+  ["拒绝率",/(reject.?rate|reject_rate|拒绝率)/i],
+  ["收益 / 余额",/(income|earning|revenue|balance|收益|余额)/i]
+ ];
+ $("metrics").innerHTML=candidates.map(([label,re])=>{const val=pick(pairs,re);return `<div class="card"><div class="label">${label}</div><div class="value">${val===undefined?"--":esc(val)}</div><div class="unit">${val===undefined?"接口未提供可识别字段":"来自实际接口响应"}</div></div>`;}).join("");
+ $("updated").textContent="最后更新："+(d.updated_at||"--");
+ $("live").textContent=d.responses?.length?"● 已采集":"● 未发现接口数据";
+ $("live").style.color=d.responses?.length?"#32d399":"#f6c76b";
+ $("message").textContent=d.navigation_error?"首页导航提示："+d.navigation_error:(d.responses?.length?`捕获到 ${d.responses.length} 个接口响应。`:"暂未捕获到 JSON/XHR 数据，请查看下方诊断信息。");
+ $("meta").textContent=`首页标题：${d.page_title||"--"}；收益页标题：${d.profit_page?.page_title||"--"}；收益页地址：${d.profit_page?.page_url||"--"}；页面错误：${(d.page_errors||[]).length} 条`;
+ $("visible").textContent=d.visible_text||"无首页可见文本";
+ $("profitText").textContent=d.profit_page?.visible_text||"收益概览页面未返回可见文本";
+ renderProfitTables(d.profit_page?.tables||[]);
+ $("responses").innerHTML=(d.responses||[]).map((r,i)=>`<details class="endpoint"><summary>#${i+1} [${esc(r.section||"")}] <code>${esc(r.url||"")}</code> · HTTP ${r.status}</summary><pre>${esc(JSON.stringify(r.data,null,2))}</pre></details>`).join("")||"<div class='status'>没有捕获到接口响应。</div>";
 }
-
-function getPayload(response) {
-  if(!response) return null;
-  const body = response.data || {};
-  return body.data || body;
-}
-
-function setText(id,value) {
-  $(id).textContent = value;
-}
-
-function renderChart(chartData) {
-  const svg = $("chart");
-
-  if(!chartData || !Array.isArray(chartData.hashrate) ||
-     chartData.hashrate.length === 0) {
-    svg.innerHTML =
-      '<text x="500" y="140" fill="#91a5bd" text-anchor="middle">暂无历史算力数据</text>';
-    setText("chartCount","数据点：0");
-    setText("chartMax","最高算力：--");
-    return;
-  }
-
-  const values = chartData.hashrate.map(Number)
-    .filter(v => Number.isFinite(v));
-
-  if(!values.length) return;
-
-  const max = Math.max(...values, 0);
-  const min = Math.min(...values, 0);
-  const range = max - min || 1;
-
-  const left=55, right=975, top=25, bottom=235;
-  const points=values.map((v,i)=>{
-    const x=left+(i/(Math.max(values.length-1,1)))*(right-left);
-    const y=bottom-((v-min)/range)*(bottom-top);
-    return `${x.toFixed(2)},${y.toFixed(2)}`;
-  }).join(" ");
-
-  const mid=top+(bottom-top)/2;
-
-  svg.innerHTML=`
-    <line x1="${left}" y1="${top}" x2="${right}" y2="${top}"
-      stroke="#263b55" stroke-dasharray="4"/>
-    <line x1="${left}" y1="${mid}" x2="${right}" y2="${mid}"
-      stroke="#263b55" stroke-dasharray="4"/>
-    <line x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}"
-      stroke="#263b55"/>
-    <polyline points="${points}" fill="none"
-      stroke="#48baff" stroke-width="2.5"
-      stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="12" y="${top+5}" fill="#91a5bd" font-size="12">${fmt(max,6)}</text>
-    <text x="12" y="${bottom}" fill="#91a5bd" font-size="12">${fmt(min,6)}</text>
-    <text x="500" y="270" fill="#91a5bd"
-      text-anchor="middle" font-size="12">历史数据点 ${values.length}</text>
-  `;
-
-  setText("chartCount","数据点："+values.length);
-  setText("chartMax","最高算力："+fmt(max,6));
-}
-
-async function loadData() {
-  setText("status","● 正在刷新");
-
-  try {
-    const response = await fetch("./data.json?t="+Date.now(), {
-      cache:"no-store"
-    });
-
-    if(!response.ok) {
-      throw new Error("data.json HTTP "+response.status);
-    }
-
-    const data = await response.json();
-
-    const homeResponse =
-      getResponse(data,"/res/observer/home");
-
-    const infoResponse =
-      getResponse(data,"/res/observer/info");
-
-    const chartResponse =
-      getResponse(data,"/res/observer/hashrate/chart");
-
-    const home = getPayload(homeResponse);
-    const info = getPayload(infoResponse);
-    const chart = getPayload(chartResponse);
-
-    if(home && home.code !== undefined && Number(home.code)!==0) {
-      throw new Error("ViaBTC home 接口返回错误");
-    }
-
-    if(home) {
-      const unit=home.hash_unit || "未知单位";
-
-      setText("hash10",fmt(home.hashrate_10min,6));
-      setText("hash1h",fmt(home.hashrate_1hour,6));
-      setText("hash24",fmt(home.hashrate_1day,6));
-      setText("unit10",unit);
-
-      setText("balance",fmt(home.account_balance));
-      setText("active",fmt(home.total_active,0));
-      setText("inactive",fmt(home.total_unactive,0));
-      setText("invalid",fmt(home.total_invalid,0));
-
-      const total =
-        Number(home.total_active || 0) +
-        Number(home.total_unactive || 0) +
-        Number(home.total_invalid || 0);
-
-      setText("workers",fmt(total,0));
-
-      setText("profit24",fmt(home.profit_24hour));
-      setText("profitTotal",fmt(home.profit_total));
-      setText("target",fmt(home.target_24hour));
-      setText("giftTotal",fmt(home.gift_profit_total_fb));
-    } else {
-      throw new Error("没有找到 observer/home 响应");
-    }
-
-    if(info) {
-      setText("account","账户："+(info.account || "Observer"));
-    }
-
-    renderChart(chart);
-
-    setText("updated","最后更新："+(data.updated_at || "--"));
-    setText("responseCount",String((data.responses || []).length));
-
-    setText("message",
-      "成功读取 ViaBTC Observer 账户数据。"
-    );
-
-    setText("status","● 数据读取成功");
-    $("status").style.color="#35d49a";
-
-  } catch(error) {
-    setText("status","● 读取失败");
-    $("status").style.color="#ff7373";
-    setText("message",error.message);
-  }
-}
-
-loadData();
-setInterval(loadData,30000);
+async function load(){try{const r=await fetch("./data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);render(await r.json());}catch(e){$("message").textContent="数据文件尚未生成或读取失败："+e.message;$("live").textContent="● 等待首次采集";}}
+$("refresh").addEventListener("click",load);load();setInterval(load,30000);
 </script>
-
-</body>
-</html>
+</body></html>

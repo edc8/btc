@@ -3,6 +3,7 @@ name: ViaBTC Observer Monitor
 
 on:
   workflow_dispatch:
+
   schedule:
     - cron: "*/5 * * * *"
 
@@ -19,57 +20,54 @@ jobs:
   collect:
     name: Collect ViaBTC Data
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     environment: VIABTC_OBSERVER_URL
 
     steps:
-      # 1. 下载仓库代码
+      # 1. 获取仓库代码
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. 安装 Python
+      # 2. 安装 Python（不启用 pip 缓存）
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
 
-      # 3. 安装浏览器采集工具
+      # 3. 安装 Playwright 和 Chromium
       - name: Install Playwright
         run: |
           python -m pip install --upgrade pip
-          pip install playwright
-          playwright install --with-deps chromium
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
 
       # 4. 检查项目文件
       - name: Check project files
         run: |
-          echo "Checking project files..."
           test -f collector.py
           test -f index.html
           echo "Project files OK"
 
-      # 5. 使用 Observer 链接采集数据
+      # 5. 采集 ViaBTC Observer 数据
       - name: Collect Observer data
         env:
           VIABTC_OBSERVER_URL: ${{ secrets.VIABTC_OBSERVER_URL }}
         run: |
           python collector.py
 
-      # 6. 准备网页发布目录
+      # 6. 准备网页文件
       - name: Prepare Pages files
         run: |
           mkdir -p site
           cp index.html site/index.html
 
-          if [ ! -f site/data.json ]; then
-            echo '{"responses":[],"visible_text":"","navigation_error":"Collector did not generate data.json","updated_at":null}' > site/data.json
-          fi
+          test -f site/data.json
 
-          echo "Published files:"
+          echo "Generated files:"
           ls -lah site/
 
-      # 7. 上传网页文件
+      # 7. 上传 GitHub Pages 文件
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -79,13 +77,14 @@ jobs:
     name: Deploy GitHub Pages
     needs: collect
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      # 8. 发布到 GitHub Pages
+      # 8. 部署网页
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4

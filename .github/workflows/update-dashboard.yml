@@ -2,14 +2,11 @@ name: Update ViaBTC Observer Dashboard
 
 on:
   schedule:
-    # 每 10 分钟运行一次（UTC）
+    # 每 10 分钟（UTC）
     - cron: "*/10 * * * *"
-  workflow_dispatch:  # 允许手动触发
+  workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "src/**"
-      - ".github/workflows/**"
 
 permissions:
   contents: write
@@ -35,15 +32,16 @@ jobs:
       - name: Fetch data & generate HTML
         env:
           VIABTC_ACCESS_KEY: ${{ secrets.VIABTC_ACCESS_KEY }}
-          OUTPUT_DIR: docs
+          # 输出到仓库根目录 index.html（适配扁平结构）
+          OUTPUT_DIR: .
         run: |
-          python src/fetch_dashboard.py
+          python fetch_dashboard.py
 
       - name: Commit updated HTML (if changed)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/index.html
+          git add index.html
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
@@ -57,7 +55,8 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          # 扁平结构：把整个仓库根当作站点（主要用 index.html）
+          path: .
 
       - name: Deploy to GitHub Pages
         id: deployment

@@ -14,10 +14,7 @@ from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 
 # ==================== 配置 ====================
-ACCESS_KEY = os.environ.get(
-    "VIABTC_ACCESS_KEY",
-    "3654e8a710d93bc51f05876033de7fa5"
-)
+ACCESS_KEY = os.environ.get("VIABTC_ACCESS_KEY") or "3654e8a710d93bc51f05876033de7fa5"
 BASE_URL = "https://www.viabtc.com"
 COIN = "BTC"
 OUTPUT_DIR = os.environ.get("OUTPUT_DIR", ".")
